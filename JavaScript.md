@@ -80,7 +80,8 @@ reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 ### Miscellaneous
 
 Lines of code can be commented using "//":
-```jsx // Change heading:
+```jsx 
+// Change heading:
 document.getElementById("myH").innerHTML = "My First Page";
 
 // Change paragraph:
