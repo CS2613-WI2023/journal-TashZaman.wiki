@@ -7,6 +7,7 @@
 Basic operations can be broken down into a few sub-components: Arithmetic, Comparative, Bitwise, and Assignment.
 
 Here are some examples of arithmetic operators: 
+
 addition: ```let x = 5; let y = 2; let z = x + y;```, 
 multiplication: ```let x = 5; let y = 2; let z = x * y;```, 
 division: ```let x = 5; let y = 2; let z = x / y;```, 
