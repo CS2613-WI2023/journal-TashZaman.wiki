@@ -35,7 +35,8 @@ Here is a practical example of using a variable type:
 <p id="demo"></p>
 
 <script>
-**let carName = "Volvo";**
+let carName = "Volvo"; //declare carName to type let
+
 document.getElementById("demo").innerHTML = carName;
 </script>
 
