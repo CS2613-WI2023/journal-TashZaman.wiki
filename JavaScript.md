@@ -20,8 +20,7 @@ Programs should always be named as a .py file so that they can be compiled and r
 
 ### Variable Declaration
 
-In JavaScript, variables can be declared in 3 different ways. ```javascript var s = "JavaScript syntax highlighting"; alert(s); ```
-
+In JavaScript, variables can be declared in 3 different ways. The first way would be to use var: ```var x = 5```. Once a variable has been declared as type var, it cannot be re-declared later.
 ### Miscellaneous
 
 Lines of code can be commented using "#".
