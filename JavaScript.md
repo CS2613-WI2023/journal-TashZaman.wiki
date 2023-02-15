@@ -4,27 +4,9 @@
 ## **Syntax & Semantics**
 ### Operators
 
-Basic operations can be broken down into a few sub components: Arithmetic, Comparative, Bitwise, and Assignment.
+Basic operations can be broken down into a few sub-components: Arithmetic, Comparative, Bitwise, and Assignment.
 
-Within the Arithmetic operations are simple addition: 
-```jsx let x = 5;
-let y = 2;
-let z = x + y;```
-, 
-multiplication: 
-```jsx let x = 5;
-let y = 2;
-let z = x * y;```
-, 
-division: 
-```jsx let x = 5;
-let y = 2;
-let z = x / y;```
-, 
-subtraction: 
-```jsx let x = 5;
-let y = 2;
-let z = x - y;```
+Within the Arithmetic operations are simple addition: ```jsx let x = 5; let y = 2; let z = x + y;```, multiplication: ```jsx let x = 5; let y = 2; let z = x * y;```, division: ```jsx let x = 5; let y = 2; let z = x / y;```, subtraction: ```jsx let x = 5; let y = 2; let z = x - y;```
 
 Within the Comparative operations are the usual compare: "==", greater/less than: "<" or ">", greater/less than or equal to: "<=" or ">=".
 
