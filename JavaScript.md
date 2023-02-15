@@ -24,7 +24,8 @@ In JavaScript, variables can be declared in 4 different ways. The first way woul
 
 Here is a practical example of using variable types:
 
-```<html>
+```
+<html>
 <body>
 
 <h1>JavaScript Variables</h1>
@@ -39,7 +40,8 @@ document.getElementById("demo").innerHTML = carName;
 </script>
 
 </body>
-</html>```
+</html>
+```
 
 reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 ### Miscellaneous
