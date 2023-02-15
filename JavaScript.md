@@ -82,14 +82,15 @@ reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 Single lines of code can be commented on using "//":
 ```// Hello I am Tash```
 
-Multi-line comments can be done with "/*" and "*\": 
+Multi-line comments can be done like this:
 ```jsx
 /* My name is Tash
 This is my JavaScript journal *\
 ```
 
+JavaScript does not require semi-colons to function. Whenever a semi-colon is needed, it will be automatically added during compilation. However, it is still a good programming practice to include semi-colons. 
 
-Python does not require semi-colons after each line of code. Instead, semi-colons are used to concatenate multiple statements into one line.
+Unlike python, JavaScript also does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
 
 ## Data Structures and Libraries
 
