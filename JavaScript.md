@@ -81,6 +81,7 @@ reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 
 Single lines of code can be commented on using "//":
 ```// Hello I am Tash```
+
 Multi-line comments can be done with "/*" and "*\": 
 ```jsx
 /* My name is Tash
