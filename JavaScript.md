@@ -6,6 +6,14 @@
 
 Basic operations can be broken down into a few sub-components: Arithmetic, Comparative, Bitwise, and Assignment.
 
+**Here are some examples of assignment operators:**
+
+assign: ```let x = 5;```
+
+addition assign: ```let x = 5; x += 1``` 
+
+subtraction assign: ```let x = 5; x -= 1```
+
 **Here are some examples of arithmetic operators:**
 
 addition: ```let x = 5; let y = 2; let z = x + y;```
@@ -38,7 +46,7 @@ Shift: ```let x = 0; let y = 1; z = x << y```
 
 XOR: ```let x = 5; y ^= 5;```
 
-Within the Assignment operations are assign: "=", addition assign: "+=", and subtraction assign: "-=". It is important to note that all variables are considered pointers in python.
+
 
 ### Code Execution
 
