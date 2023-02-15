@@ -6,7 +6,7 @@
 
 Basic operations can be broken down into a few sub-components: Arithmetic, Comparative, Bitwise, and Assignment.
 
-Here are some examples of arithmetic operators: 
+**Here are some examples of arithmetic operators: **
 
 addition: ```let x = 5; let y = 2; let z = x + y;```
 
@@ -18,7 +18,7 @@ subtraction: ```let x = 5; let y = 2; let z = x - y;```
  
 and modulus: ```let x = 5; let y = 2; let z = x % y;```
 
-Here are some examples of comparative operators: the usual compare: 
+**Here are some examples of comparative operators: the usual compare: **
 
 compare: ```let x = 5; let y = 5; if(x == y) return true;```
 
@@ -32,7 +32,7 @@ Within the Assignment operations are assign: "=", addition assign: "+=", and sub
 
 ### Code Execution
 
-Programs should always be named as a .py file so that they can be compiled and ran via the command line. 
+Programs should always be named as a .js file so that they can be compiled and run via the command line. To run a JavaScript file, simply type: node 'FileName'.js
 
 ### Variable Declaration
 
