@@ -18,7 +18,13 @@ subtraction: ```let x = 5; let y = 2; let z = x - y;```
  
 and modulus: ```let x = 5; let y = 2; let z = x % y;```
 
-Within the Comparative operations are the usual compare: "==", greater/less than: "<" or ">", greater/less than or equal to: "<=" or ">=".
+Here are some examples of comparative operators: the usual compare: 
+
+compare: ```let x = 5; let y = 5; if(x == y) return true;```
+
+greater/less than: ```let x = 5; let y = 2; if(x > y) return true;``` 
+
+greater/less than or equal to: ```let x = 0; let y = 0; if(x >= y) return true;```
 
 Within the Bitwise operations are AND: "&", OR: "|" and Shift: "^".
 
