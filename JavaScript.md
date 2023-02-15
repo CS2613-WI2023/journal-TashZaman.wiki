@@ -80,13 +80,8 @@ reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 ### Miscellaneous
 
 Lines of code can be commented using "//":
-```jsx 
-// Change heading:
-document.getElementById("myH").innerHTML = "My First Page";```
+```// Hello I am Tash```
 
-```jsx
-// Change paragraph:
-document.getElementById("myP").innerHTML = "My first paragraph.";```
 
 Python does not require semi-colons after each line of code. Instead, semi-colons are used to concatenate multiple statements into one line.
 
