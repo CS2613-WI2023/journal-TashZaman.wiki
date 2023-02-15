@@ -92,6 +92,9 @@ JavaScript does not require semi-colons to function. Whenever a semi-colon is ne
 
 Unlike python, JavaScript also does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
 
+references: [Comments](https://www.w3schools.com/js/js_comments.asp)
+            [Semicolon](https://www.geeksforgeeks.org/semicolon-in-javascript/)
+            [Indentation](https://codehs.com/glossary/term/15)
 ## Data Structures and Libraries
 
 Among the data structures are the abstract data types mentioned previously.
