@@ -20,7 +20,9 @@ Programs should always be named as a .py file so that they can be compiled and r
 
 ### Variable Declaration
 
-In JavaScript, variables can be declared in 3 different ways. The first way would be to use var: ```var x = 5```. Once a variable has been declared as type var, it cannot be re-declared later.
+In JavaScript, variables can be declared in 4 different ways. The first way would be to use var: ```var x = 5```. Once a variable has been declared as type var, it can also be re-declared later. The second way would be to use let: ```let x = 5```. Once a variable has been declared as type let, it cannot be re-declared later. The third way would be to use const: ```const x = 5```. Once a variable has been declared as type const, similar to 'let', it cannot be re-declared later. The final way would be to not have a variable type when declaring it. Similar to 'var', it can be re-declared later. Omitting a variable type is not good programming practice in JavaScript.
+
+reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 ### Miscellaneous
 
 Lines of code can be commented using "#".
