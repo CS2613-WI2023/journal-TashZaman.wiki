@@ -34,8 +34,6 @@ greater/less than: ```let x = 5; let y = 2; if(x > y) return true;```
 
 greater/less than or equal to: ```let x = 0; let y = 0; if(x >= y) return true;```
 
-Within the Bitwise operations are AND: "&", OR: "|" and Shift: "^".
-
 **Here are some examples of bitwise operators:**
 
 AND: ```let x = 5; let y = 5; z = x & y;```
