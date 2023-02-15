@@ -24,7 +24,7 @@ In JavaScript, variables can be declared in 4 different ways. The first way woul
 
 Here is a practical example of using a variable type:
 
-```
+```JavaScript
 <html>
 <body>
 
