@@ -6,7 +6,12 @@
 
 Basic operations can be broken down into a few sub-components: Arithmetic, Comparative, Bitwise, and Assignment.
 
-Within the Arithmetic operations are simple addition: ```let x = 5; let y = 2; let z = x + y;```, multiplication: ```let x = 5; let y = 2; let z = x * y;```, division: ```let x = 5; let y = 2; let z = x / y;```, subtraction: ```let x = 5; let y = 2; let z = x - y;``` and modulus: ``let x = 5; let y = 2; let z = x % y;```.
+Here are some examples of arithmetic operators: 
+addition: ```let x = 5; let y = 2; let z = x + y;```, 
+multiplication: ```let x = 5; let y = 2; let z = x * y;```, 
+division: ```let x = 5; let y = 2; let z = x / y;```, 
+subtraction: ```let x = 5; let y = 2; let z = x - y;``` 
+and modulus: ```let x = 5; let y = 2; let z = x % y;```.
 
 Within the Comparative operations are the usual compare: "==", greater/less than: "<" or ">", greater/less than or equal to: "<=" or ">=".
 
