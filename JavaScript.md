@@ -18,7 +18,7 @@ subtraction: ```let x = 5; let y = 2; let z = x - y;```
  
 and modulus: ```let x = 5; let y = 2; let z = x % y;```
 
-**Here are some examples of comparative operators: the usual compare: **
+**Here are some examples of comparative operators: **
 
 compare: ```let x = 5; let y = 5; if(x == y) return true;```
 
@@ -27,6 +27,16 @@ greater/less than: ```let x = 5; let y = 2; if(x > y) return true;```
 greater/less than or equal to: ```let x = 0; let y = 0; if(x >= y) return true;```
 
 Within the Bitwise operations are AND: "&", OR: "|" and Shift: "^".
+
+**Here are some examples of bitwise operators: **
+
+AND: ```let x = 5; let y = 5; z = x & y;```
+
+OR: ```let x = 5; let y = 0; z = x | y;``` 
+
+Shift: ```let x = 0; let y = 1; z = x << y```
+
+XOR: ```let x = 5; y ^= 5;```
 
 Within the Assignment operations are assign: "=", addition assign: "+=", and subtraction assign: "-=". It is important to note that all variables are considered pointers in python.
 
