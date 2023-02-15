@@ -82,8 +82,9 @@ reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
 Lines of code can be commented using "//":
 ```jsx 
 // Change heading:
-document.getElementById("myH").innerHTML = "My First Page";
+document.getElementById("myH").innerHTML = "My First Page";```
 
+```jsx
 // Change paragraph:
 document.getElementById("myP").innerHTML = "My first paragraph.";```
 
