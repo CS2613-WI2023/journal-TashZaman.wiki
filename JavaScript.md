@@ -155,11 +155,38 @@ console.log(collection.get("Nathan")); // 555-0182
 console.log(collection.size); // 2
 ```
 
+reference: [HashTable](https://www.freecodecamp.org/news/javascript-hash-table-associative-array-hashing-in-js/)
+
 ## Supported Paradigms 
 
 ### Object-Oriented
 
-Python is capable of object-oriented programing with its support of encapsulation and inheritance. It is quite efficent at method abstraction. Unfortunately, object-oriented code is difficult to write (at least for me) and has a slow compile time depending on the code's complexity.
+As discussed previously, JavaScript has the ability to create objects. As with all object-oriented languages, it is capable of inheritance and polymorphism. Object-oriented programming allows for less redundancy and more reusability. It is also easier to understand object-oriented code. However, object-oriented code is not the most secure due to its lack of privacy. 
+
+Here is a quick example of object-oriented programming:
+
+```jsx
+// Object.create() example a
+    // simple object with some properties
+    const coder = {
+        isStudying : false,
+        printIntroduction : function(){
+            console.log(`My name is ${this.name}. Am I 
+              studying?: ${this.isStudying}.`)
+        }
+    }
+    // Object.create() method
+    const me = Object.create(coder);
+      
+    // "name" is a property set on "me", but not on "coder"
+    me.name = 'Mukul'; 
+      
+    // Inherited properties can be overwritten
+    me.isStudying = true; 
+      
+    me.printIntroduction(); 
+
+```
 
 ### Functional
 
