@@ -90,32 +90,60 @@ This is my JavaScript journal *\
 
 JavaScript does not require semi-colons to function. Whenever a semi-colon is needed, it will be automatically added during compilation. However, it is still a good programming practice to include semi-colons. 
 
-Unlike python, JavaScript also does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
+Unlike Python, JavaScript also does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
 
-references: [Comments](https://www.w3schools.com/js/js_comments.asp)
-            [Semicolon](https://www.geeksforgeeks.org/semicolon-in-javascript/)
-            [Indentation](https://codehs.com/glossary/term/15)
+references: 
+[Comments](https://www.w3schools.com/js/js_comments.asp)
+
+[Semicolon](https://www.geeksforgeeks.org/semicolon-in-javascript/)
+
+[Indentation](https://codehs.com/glossary/term/15)
 ## Data Structures and Libraries
 
-Among the data structures are the abstract data types mentioned previously.
+There are many data structures available for use in javascript. I will list just a couple of important ones.
 
-### Lists
+### Arrays
 
-Lists are essentally more flexible arrays. They are capable of inserting duplicate values and are usually always ordered. 
+As with most programming languages, JavaScript is capable of defining arrays. Arrays can be used to create many different data structures such as Queues, Stacks, Trees, and Graphs. JavaScript arrays have the unique of being indexed in sequence which can make sorting more efficient. Arrays can also be implemented with mixed data types which may be helpful in some niche scenarios.
 
-### Tuples
+Here is an example of an array:
 
-Tuples are variables that are capable of storing multiple values/characteristics. They are also immutable (cannot change).
+```
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+let fruit = fruits[0];
+```
 
-### Dictionary
+reference: [Arrays](https://www.w3schools.com/js/js_arrays.asp)
 
-Dictionaries are a list that are capable of storing key:value pairs. A value can be obtained in a dictionary given the correct key.
+### Objects
 
-### Libraries
+Something that surprised me was that JavaScript is capable of implementing objects. My initial thoughts were that JavaScript was mainly used for functional purposes but working on the assignment changed this notion. In JavaScript, objects are mutable which allows them to be very flexible. Unfortunately, JavaScript objects may not be the most secure due to the non-existance of the 'private' declaration.
 
-Libraries are modules that can be imported into a project which are capable of providing additional functionality. There are various libraries that are specialized in certain areas of study such as: pandas, numpy and matplotlib which are primarily used in data science.
+Here is an example of an object:
 
-## Supported Paradigms
+```
+const person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 50,
+  eyeColor: "blue"
+};
+```
+
+### HashTables
+
+HashTables are an interesting data structure in JavaScript. Like arrays, HashTables are able to store information in a list yet they also come with the benefit of introducing a key system. Keys allow for quicker searching and more security when handling information. Unfortunately due to the nature of JavaScript, HashTables are mutable so they can be easily compromised due to a lack of integrity.
+
+Here is a table illustrating the efficiency of HashTables:
+
+| Algorithm      | Average | Worst Case      |
+| -------------- | ------- | --------------- |
+| Space          | O(n)    | O(n)            |
+| Search         | O(1)    | O(n)            |
+| insert         | O(1)    | O(n)            |
+| delete         | O(1)    | O(n)            |
+
+## Supported Paradigms 
 
 ### Object-Oriented
 
