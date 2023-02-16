@@ -143,6 +143,18 @@ Here is a table illustrating the efficiency of HashTables:
 | insert         | O(1)    | O(n)            |
 | delete         | O(1)    | O(n)            |
 
+Here is an example of a HashTable:
+
+```jsx
+const collection = new Map();
+
+collection.set("Nathan", "555-0182");
+collection.set("Jane", "555-0182");
+
+console.log(collection.get("Nathan")); // 555-0182
+console.log(collection.size); // 2
+```
+
 ## Supported Paradigms 
 
 ### Object-Oriented
