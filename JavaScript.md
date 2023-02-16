@@ -188,13 +188,59 @@ Here is a quick example of object-oriented programming:
 
 ```
 
+reference: [Object-oriented](https://www.geeksforgeeks.org/introduction-object-oriented-programming-javascript/)
+
 ### Functional
 
-Python is quite widely used for its functional capabilites. The syntax is very easy to read and debug while the language itself is well efficient in recursion. Unfortunately functional programming can be quite memory intensive depending on the number of functions being used.
+JavaScript can also work as a functional language. In this paradigm, functions are considered 'pure' and are used for a desired outcome. Data should also not be changeable in this paradigm. Implementing straightforward functions allows for bugs to occur less frequently. This style also allows for more efficient refactoring since all of the functionality is broken up. JavaScript has the unique property to allow functions to behave similarly to objects which makes this paradigm feasible. Unfortunately, functional code is also much harder to read than other paradigms.
+
+Here is an example of functional programming:
+
+```jsx
+const duplicate = (str, n) =>  n < 1 ? '' : str + duplicate(str, n-1);
+duplicate('hooray!', 3)  
+// hooray!hooray!hooray!
+```
 
 ### Procedural
 
-As python is capable of functional programming, it can also be used for procdural programming. The advantage of this is that it allows for code reusability with its implementation of generic procedures. Despite this, procedural programming can often lead to bottlenecks as the functions may become overused.
+JavaScript is most well-known for its procedural paradigm. The utility of any program in this paradigm is broken into multiple subroutines that operate in a sequential manner to complete a task. All of the data and functions are treated as two separate entities instead of being encapsulated in a class. The great thing about procedural programming is that it is easier to understand. It can also be easier to code in the procedural paradigm as many of the functions are designed in a methodical way. Unfortunately, procedural programming suffers the same security issues as the object-oriented paradigm and because each function is given a unique task, it can be difficult to make the code reusable.
+
+Here is an example of the procedural approach:
+
+```jsx
+const h1 = document.getElementById("h1");
+const btn = document.getElementById("btn");
+const displayCount = document.getElementById("count");
+let counter = 0;
+
+const colorArray = [
+  "#FF6633",
+  "#FFB399",
+  "#FF33FF",
+  "#FFFF99",
+  "#00B3E6",
+  "#E6B333",
+  "#3366E6",
+  "#999966",
+  "#99FF99",
+  "#B34D4D",
+  "#80B300",
+  "#809900",
+  "#E6B3B3",
+  "#6680B3",
+  "#66991A",
+];
+
+btn.onclick = function () {
+  const randomNumber = Math.ceil(Math.random() * colorArray.length);
+  h1.style.color = colorArray[randomNumber];
+  displayCount.innerHTML = `clicked ${counter} times`;
+  counter++;
+};
+```
+
+reference: [Procedural](https://hashnode.com/post/procedural-oop-and-functional-programming-ckzzxcttl05ixl0nvac9i4tyu)
 
 ## Under-the-Hood
 
