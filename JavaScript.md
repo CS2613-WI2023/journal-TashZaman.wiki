@@ -244,11 +244,78 @@ reference: [Procedural](https://hashnode.com/post/procedural-oop-and-functional-
 
 ## Under-the-Hood
 
-### Variables
+### Prototype Inheritance
 
-When we declare a variable with a value, under the hood the variable is actually just a reference in memory. By itself this would not be a problem but with the introduction of immutable types, some references cannot actually be removed. This can often lead to the issue of copying a variable instead of reassigning it to something else.
+In JavaScript, objects are very unique because they inherit directly from other objects. This makes objects very interconnected and every object has a link to its parent. If a request is made to an object for a property it does not have, it will directly call its parent until the property is found.
 
-### Functions
+Here is an example of prototype inheritance:
 
-The python language comes with many functions which may seem strange. For example, determining the difference between append() and extend(). While initially the may appear to do the same thing, in actuality, append() only adds one element to the end of a list whereas extend() adds all elements in an iterable to the end of a list.
+```jsx
+const o = {
+  a: 1,
+  b: 2,
+  // __proto__ sets the [[Prototype]]. It's specified here
+  // as another object literal.
+  __proto__: {
+    b: 3,
+    c: 4,
+  },
+};
+
+// o.[[Prototype]] has properties b and c.
+// o.[[Prototype]].[[Prototype]] is Object.prototype (we will explain
+// what that means later).
+// Finally, o.[[Prototype]].[[Prototype]].[[Prototype]] is null.
+// This is the end of the prototype chain, as null,
+// by definition, has no [[Prototype]].
+// Thus, the full prototype chain looks like:
+// { a: 1, b: 2 } ---> { b: 3, c: 4 } ---> Object.prototype ---> null
+
+console.log(o.a); // 1
+// Is there an 'a' own property on o? Yes, and its value is 1.
+
+console.log(o.b); // 2
+// Is there a 'b' own property on o? Yes, and its value is 2.
+// The prototype also has a 'b' property, but it's not visited.
+// This is called Property Shadowing
+
+console.log(o.c); // 4
+// Is there a 'c' own property on o? No, check its prototype.
+// Is there a 'c' own property on o.[[Prototype]]? Yes, its value is 4.
+
+console.log(o.d); // undefined
+// Is there a 'd' own property on o? No, check its prototype.
+// Is there a 'd' own property on o.[[Prototype]]? No, check its prototype.
+// o.[[Prototype]].[[Prototype]] is Object.prototype and
+// there is no 'd' property by default, check its prototype.
+// o.[[Prototype]].[[Prototype]].[[Prototype]] is null, stop searching,
+// no property found, return undefined.
+```
+
+### Execution
+
+Javascript is single-threaded so it executes calls one at a time via a stack. All calls are placed into the stack in sequential order; this makes JavaScript synchronous by nature and usually avoids the complicacies of encountering deadlocks.
+
+We can observe the synchronous nature of JavaScript through this simple code snippet:
+
+```jsx
+  console.log('A');
+      
+  setTimeout(() => {
+      console.log('B');
+  }, 3000);
+          
+  console.log('C');
+
+//output = A B C
+
+```
+
+### Callback Queue
+
+JavaScript can also operate asynchronously using promises and await statements. Whenever an asynchronous call is made, it is temporarily pushed out of the stack. When the task is completed by the asynchronous call, the call is then pushed back onto the stack. This behavior is very much like a queue.
+
+reference: [Queue](https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop)
+
+
 
