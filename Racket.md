@@ -10,7 +10,7 @@ Basic operations can be broken down into a few sub-components: Arithmetic, Compa
 
 assign: ```(define x 5)```
 
-Once a variable is defined, we can set it to something else: ```let x = 5; x += 1``` 
+Once a variable is defined, we can set it to something else: ```(set! x 7)``` 
 
 subtraction assign: ```let x = 5; x -= 1```
 
