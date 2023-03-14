@@ -16,15 +16,15 @@ We can also assign variables using let: ```(let x [5 7])```
 
 **Here are some examples of arithmetic operators:**
 
-addition: ```let x = 5; let y = 2; let z = x + y;```
+addition: ```(define x 2) (define y 5) (define z (+ x y))```
 
-multiplication: ```let x = 5; let y = 2; let z = x * y;``` 
+multiplication: ```(define x 2) (define y 5) (define z (* x y))``` 
 
-division: ```let x = 5; let y = 2; let z = x / y;```
+division: ```(define x 2) (define y 5) (define z (/ x y))```
 
-subtraction: ```let x = 5; let y = 2; let z = x - y;```
+subtraction: ```(define x 2) (define y 5) (define z (- x y))```
  
-and modulus: ```let x = 5; let y = 2; let z = x % y;```
+and modulus: ```(define x 2) (define y 5) (define z (% x y))```
 
 **Here are some examples of comparative operators:**
 
