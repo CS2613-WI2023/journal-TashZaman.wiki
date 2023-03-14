@@ -8,7 +8,7 @@ Basic operations can be broken down into a few sub-components: Arithmetic, Compa
 
 **Here are some examples of assignment operators:**
 
-assign: ```let x = 5;```
+assign: ```(define x 5)```
 
 addition assign: ```let x = 5; x += 1``` 
 
