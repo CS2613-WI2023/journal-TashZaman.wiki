@@ -12,7 +12,7 @@ assign: ```(define x 5)```
 
 Once a variable is defined, we can set it to something else: ```(set! x 7)``` 
 
-subtraction assign: ```let x = 5; x -= 1```
+We can also assign variables using let: ```(let x [5 7])```
 
 **Here are some examples of arithmetic operators:**
 
