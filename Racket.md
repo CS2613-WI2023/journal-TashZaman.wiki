@@ -36,13 +36,13 @@ greater/less than or equal to: ```(define x 0) (define y 0) (cond (=> x y) (disp
 
 **Here are some examples of bitwise operators:**
 
-AND: ```let x = 5; let y = 5; z = x & y;```
+AND: ```(define x 5) (define y 5) (bitwise-and x y)```
 
-OR: ```let x = 5; let y = 0; z = x | y;``` 
+OR: ```(define x 5) (define y 0) (bitwise-ior x y)``` 
 
-Shift: ```let x = 0; let y = 1; z = x << y```
+Shift: ```(define x 0) (define y 1) (arithmetic-shift x y)```
 
-XOR: ```let x = 5; y ^= 5;```
+XOR: ```(define x 5) (define y 5) (bitwise-ior x y)```
 
 reference: 
 <br>
