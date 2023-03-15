@@ -8,7 +8,7 @@ Basic operations can be broken down into a few sub-components: Arithmetic, Compa
 
 **Here are some examples of assignment operators:**
 
-assign: ```(define x 5)```
+Assign: ```(define x 5)```
 
 Once a variable is defined, we can set it to something else: ```(set! x 7)``` 
 
@@ -63,7 +63,7 @@ Programs should always be named as a .rkt file so that they can be compiled and 
 
 ### Variable Declaration
 
-In JavaScript, variables can be declared in 4 different ways. The first way would be to use var: ```var x = 5```. Once a variable has been declared as type var, it can also be re-declared later. The second way would be to use let: ```let x = 5```. Once a variable has been declared as type let, it cannot be re-declared later. The third way would be to use const: ```const x = 5```. Once a variable has been declared as type const, similar to 'let', it cannot be re-declared later. The final way would be to not have a variable type when declaring it. Similar to 'var', it can be re-declared later. Omitting a variable type is not good programming practice in JavaScript.
+In Racket, variables can be declared using ```(define)``` and ```(let)```. 
 
 Here is a practical example of using a variable type:
 
