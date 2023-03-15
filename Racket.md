@@ -44,7 +44,7 @@ Shift: ```let x = 0; let y = 1; z = x << y```
 
 XOR: ```let x = 5; y ^= 5;```
 
-reference: [Operators](https://www.w3schools.com/js/js_operators.asp)
+reference: [Bitwise-Operators](https://docs.racket-lang.org/reference/generic-numbers.html#%28part._.Bitwise_.Operations%29)
 
 ### Code Execution
 
