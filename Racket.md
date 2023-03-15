@@ -57,7 +57,9 @@ reference:
 
 ### Code Execution
 
-Programs should always be named as a .js file so that they can be compiled and run via the command line. To run a JavaScript file, simply type: node 'FileName'.js
+Programs should always be named as a .rkt file so that they can be compiled and run via the Dr Racket command line. Racket files are compiled and run via the Dr Racket GUI by pressing the Run button at the top right of the GUI.
+
+[Dr Racket GUI](https://docs.racket-lang.org/drracket/example.png)
 
 ### Variable Declaration
 
