@@ -45,6 +45,7 @@ Shift: ```let x = 0; let y = 1; z = x << y```
 XOR: ```let x = 5; y ^= 5;```
 
 reference: 
+<br>
 [Bitwise-Operators](https://docs.racket-lang.org/reference/generic-numbers.html#%28part._.Bitwise_.Operations%29)
 
 [Arithmetic-Operators](https://docs.racket-lang.org/reference/generic-numbers.html#%28part._.Arithmetic%29)
