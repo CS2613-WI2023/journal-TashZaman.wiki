@@ -28,11 +28,11 @@ and modulus: ```(define x 2) (define y 5) (define z (modulo x y))```
 
 **Here are some examples of comparative operators:**
 
-compare: ```let x = 5; let y = 5; if(x == y) return true;```
+compare: ```(define x 5) (define y 5) (cond (equal? x y) (displayln #t))```
 
-greater/less than: ```let x = 5; let y = 2; if(x > y) return true;``` 
+greater/less than: ```(define x 5) (define y 2) (cond (> x y) (displayln #t))``` 
 
-greater/less than or equal to: ```let x = 0; let y = 0; if(x >= y) return true;```
+greater/less than or equal to: ```(define x 0) (define y 0) (cond (=> x y) (displayln #t))```
 
 **Here are some examples of bitwise operators:**
 
