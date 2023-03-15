@@ -63,28 +63,22 @@ Programs should always be named as a .rkt file so that they can be compiled and 
 
 ### Variable Declaration
 
-In Racket, variables can be declared using ```(define)``` and ```(let)```. 
+In Racket, there are only two ways to declare a variable. The first can be done by using the ```(define)``` syntax and the other can be done by using the ```(let)``` syntax. In Racket, variables are mutable and can be re-declared after initialisation. Re-declaring a variable can be done with the ```(set!)``` syntax. It is important to note however that variables from imported modules cannot be redefined using ```(set!)```.
 
 Here is a practical example of using a variable type:
 
 ```jsx
-<html>
-<body>
 
-<h1>JavaScript Variables</h1>
-
-<p>Create a variable, assign a value to it, and display it:</p>
-
-<p id="demo"></p>
-
-<script>
-let carName = "Volvo"; //declare carName to type let
-
-document.getElementById("demo").innerHTML = carName;
-</script>
-
-</body>
-</html>
+> (def fn foo args* args*)
+> (foo)
+'()
+> (foo 3 4 5)
+'(3 4 5)
+> (def fn bar (x y . rest) (join (+ x y) rest))
+> (bar 3 4)
+'(7)
+> (bar 3 4 5 6 7 8)
+'(7 5 6 7 8)
 ```
 
 reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
