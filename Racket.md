@@ -107,18 +107,23 @@ There are many data structures available for use in Racket. I will list just a c
 
 ### Arrays
 
-While Racket may explicitly not have any "arrays", lists can be used a substitute and they function very similarly. We can declare a list like so: ```(list "red" "green" "blue")```. Lists can be used to implement other data structures such as Queues, Stacks, Trees, and Graphs. 
+While Racket may explicitly not have any "arrays", lists can be used as a substitute and they function very similarly. We can declare a list like so: ```(list "red" "green" "blue")```. Lists can be used to implement other data structures such as Queues, Stacks, Trees, and Graphs. Unfortunately, unlike JavaScript, Racket cannot create lists with mixed data types which makes them more restrictive in operation. 
 
-As with most programming languages, JavaScript is capable of defining arrays. Arrays can be used to create many different data structures such as Queues, Stacks, Trees, and Graphs. JavaScript arrays have the unique of being indexed in sequence which can make sorting more efficient. Arrays can also be implemented with mixed data types which may be helpful in some niche scenarios.
-
-Here is an example of an array:
+Here is an example of values being appended to a list like an array:
 
 ```
-const fruits = ["Banana", "Orange", "Apple", "Mango"];
-let fruit = fruits[0];
+
+> (append (list 1 2) (list 3 4))
+--
+'(1 2 3 4)
+> (append (list 1 2) (list 3 4) (list 5 6) (list 7 8))
+'(1 2 3 4 5 6 7 8)
+
 ```
 
-reference: [Arrays](https://www.w3schools.com/js/js_arrays.asp)
+reference: 
+<br>
+[Lists](https://docs.racket-lang.org/reference/pairs.html)
 
 ### Objects
 
@@ -324,3 +329,8 @@ reference: [Queue](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event
 
 
 
+> ([append](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 1 2) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 3 4))
+'(1 2 3 4)
+
+> ([append](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 1 2) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 3 4) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 5 6) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 7 8))
+'(1 2 3 4 5 6 7 8)
