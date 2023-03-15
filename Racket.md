@@ -50,6 +50,11 @@ reference:
 
 [Arithmetic-Operators](https://docs.racket-lang.org/reference/generic-numbers.html#%28part._.Arithmetic%29)
 
+[Assignment-Operators](https://docs.racket-lang.org/guide/set_.html)
+
+[Conditionals](https://docs.racket-lang.org/guide/conditionals.html)
+
+
 ### Code Execution
 
 Programs should always be named as a .js file so that they can be compiled and run via the command line. To run a JavaScript file, simply type: node 'FileName'.js
