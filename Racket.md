@@ -84,30 +84,32 @@ Here is a practical example of using a variable type:
 reference: [Declarations](https://docs.racket-lang.org/heresy/declarations.html)
 ### Miscellaneous
 
-Single lines of code can be commented on using "//":
-```// Hello I am Tash```
+Single lines of code can be commented on using ";":
+```; Hello I am Tash```
 
 Multi-line comments can be done like this:
 ```jsx
-/* My name is Tash
-This is my JavaScript journal *\
+#| My name is Tash
+This is my Racket journal |#
 ```
+
+Racket does not require semi-colons to function. During compilation, only the inner and outer brackets ```()``` will be taken into consideration. 
 
 JavaScript does not require semi-colons to function. Whenever a semi-colon is needed, it will be automatically added during compilation. However, it is still a good programming practice to include semi-colons. 
 
 Unlike Python, JavaScript also does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
 
 references: 
-[Comments](https://www.w3schools.com/js/js_comments.asp)
+<br>
+[Comments](https://cs.uwaterloo.ca/~plragde/flaneries/TYR/Basics.html)
 
-[Semicolon](https://www.geeksforgeeks.org/semicolon-in-javascript/)
-
-[Indentation](https://codehs.com/glossary/term/15)
 ## Data Structures and Libraries
 
 There are many data structures available for use in javascript. I will list just a couple of important ones.
 
 ### Arrays
+
+While Racket may explicitly not have any "arrays", lists can be used a substitute and they function very similarly. We can declare a list like so: ```(list "red" "green" "blue")```. Lists can be used to implement other data structures such as Queues, Stacks, Trees, and Graphs. 
 
 As with most programming languages, JavaScript is capable of defining arrays. Arrays can be used to create many different data structures such as Queues, Stacks, Trees, and Graphs. JavaScript arrays have the unique of being indexed in sequence which can make sorting more efficient. Arrays can also be implemented with mixed data types which may be helpful in some niche scenarios.
 
