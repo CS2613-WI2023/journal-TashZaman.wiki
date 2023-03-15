@@ -81,7 +81,7 @@ Here is a practical example of using a variable type:
 '(7 5 6 7 8)
 ```
 
-reference: [Variable Types](https://www.w3schools.com/js/js_variables.asp)
+reference: [Declarations](https://docs.racket-lang.org/heresy/declarations.html)
 ### Miscellaneous
 
 Single lines of code can be commented on using "//":
