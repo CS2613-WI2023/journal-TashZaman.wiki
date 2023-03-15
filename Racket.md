@@ -95,9 +95,7 @@ This is my Racket journal |#
 
 Racket does not require semi-colons to function. During compilation, only the inner and outer brackets ```()``` will be taken into consideration. 
 
-JavaScript does not require semi-colons to function. Whenever a semi-colon is needed, it will be automatically added during compilation. However, it is still a good programming practice to include semi-colons. 
-
-Unlike Python, JavaScript also does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
+Unlike the Python programming language, Racket does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
 
 references: 
 <br>
@@ -105,7 +103,7 @@ references:
 
 ## Data Structures and Libraries
 
-There are many data structures available for use in javascript. I will list just a couple of important ones.
+There are many data structures available for use in Racket. I will list just a couple of important ones.
 
 ### Arrays
 
