@@ -1,4 +1,4 @@
-# JavaScript Journal
+# Racket Journal
 
 
 ## **Syntax & Semantics**
