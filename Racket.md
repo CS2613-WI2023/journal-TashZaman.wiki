@@ -275,140 +275,73 @@ reference: [Procedural](https://docs.racket-lang.org/reference/procedures.html)
 
 ## Under-the-Hood
 
-### Prototype Inheritance
+### Call Optimization
 
-In JavaScript, objects are very unique because they inherit directly from other objects. This makes objects very interconnected and every object has a link to its parent. If a request is made to an object for a property it does not have, it will directly call its parent until the property is found.
+When the compiler detects a function call to an immediately visible function, it generates more efficient code than for a generic call. Within a module form, defined variables are lexically scoped like left-to-right bindings, and definitions within a module, therefore, permit call optimizations.
 
-Here is an example of prototype inheritance:
+Here is an example of Call Optimization from:
 
 ```jsx
-const o = {
-  a: 1,
-  b: 2,
-  // __proto__ sets the [[Prototype]]. It's specified here
-  // as another object literal.
-  __proto__: {
-    b: 3,
-    c: 4,
-  },
-};
-
-// o.[[Prototype]] has properties b and c.
-// o.[[Prototype]].[[Prototype]] is Object.prototype (we will explain
-// what that means later).
-// Finally, o.[[Prototype]].[[Prototype]].[[Prototype]] is null.
-// This is the end of the prototype chain, as null,
-// by definition, has no [[Prototype]].
-// Thus, the full prototype chain looks like:
-// { a: 1, b: 2 } ---> { b: 3, c: 4 } ---> Object.prototype ---> null
-
-console.log(o.a); // 1
-// Is there an 'a' own property on o? Yes, and its value is 1.
-
-console.log(o.b); // 2
-// Is there a 'b' own property on o? Yes, and its value is 2.
-// The prototype also has a 'b' property, but it's not visited.
-// This is called Property Shadowing
-
-console.log(o.c); // 4
-// Is there a 'c' own property on o? No, check its prototype.
-// Is there a 'c' own property on o.[[Prototype]]? Yes, its value is 4.
-
-console.log(o.d); // undefined
-// Is there a 'd' own property on o? No, check its prototype.
-// Is there a 'd' own property on o.[[Prototype]]? No, check its prototype.
-// o.[[Prototype]].[[Prototype]] is Object.prototype and
-// there is no 'd' property by default, check its prototype.
-// o.[[Prototype]].[[Prototype]].[[Prototype]] is null, stop searching,
-// no property found, return undefined.
+(letrec ([odd (lambda (x)
+                (if (zero? x)
+                    #f
+                    (even (sub1 x))))]
+         [even (lambda (x)
+                 (if (zero? x)
+                     #t
+                     (odd (sub1 x))))])
+  (odd 40000000))
 ```
 
-### Execution
+To this:
 
-Javascript is single-threaded so it executes calls one at a time via a stack. All calls are placed into the stack in sequential order; this makes JavaScript synchronous by nature and usually avoids the complicacies of encountering deadlocks.
+```
+(define (odd x) ....)
+(define (even x) ....)
 
-We can observe the synchronous nature of JavaScript through this simple code snippet:
+```
+reference: [Call Optimization](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/guide/performance.html#%28part._.J.I.T%29)
 
-```jsx
-  console.log('A');
-      
-  setTimeout(() => {
-      console.log('B');
-  }, 3000);
-          
-  console.log('C');
+### Lisp Association
 
-//output = A B C
+Racket is actually a compiled language, in fact, it is actually a part of the lisp family of languages. All compiled languages are converted into lower-level binary code which is readable by computers. It also has built-in functionality just like any other language even though it is a derivative of the lisp schema.
+
+reference: [Lisp & Racket](https://beautifulracket.com/appendix/why-racket-why-lisp.html#:~:text=Racket%20is%20a%20descendant%20of,is%20a%20descendant%20of%20Lisp.&text=So%20while%20Racket%20is%20not,Racket%20means%20talking%20about%20Lisp.)
+
+
+### Garbage Collection
+
+In general, Racket re-uses the storage for a value when the garbage collector can prove that the object is unreachable from any other (reachable) value. Reachability is a low-level, abstraction-breaking concept but generally speaking, one value is reachable from a second one when there is some operation to recover the original value from the second one. We can determine if an object is reachable by using this syntax: ```make-weak-box``` and ```weak-box-value```.
+
+Here is an example of these keywords being used to determine reachability:
 
 ```
 
-### Callback Queue
+#lang racket
+(struct fish (weight color) #:transparent)
+(define f (fish 7 'blue))
+(define b (make-weak-box f))
+(printf "b has ~s\n" (weak-box-value b))
+(set! f #f)
+(collect-garbage)
+(printf "b has ~s\n" (weak-box-value b))
+
+```
+
+This will print: "b has #f" because no reference to the fish exists (other than the one in the box). 
+
+
 
 JavaScript can also operate asynchronously using promises and await statements. Whenever an asynchronous call is made, it is temporarily pushed out of the stack. When the task is completed by the asynchronous call, the call is then pushed back onto the stack. This behavior is very much like a queue.
 
 reference: [Queue](https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop)
 
 
-
-> ([append](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 1 2) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 3 4))
-'(1 2 3 4)
-
-> ([append](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 1 2) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 3 4) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 5 6) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 7 8))
-'(1 2 3 4 5 6 7 8)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-> ([procedure-result-arity](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-result-arity%29%29) [car](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29))
-1
-
-> ([procedure-result-arity](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-result-arity%29%29) [values](https://docs.racket-lang.org/reference/values.html#%28def._%28%28quote._~23~25kernel%29._values%29%29))
-#f
-
-> ([procedure-result-arity](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-result-arity%29%29)
-   ([λ](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._~ce~bb%29%29) (x)
-     ([apply](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29)
-      [values](https://docs.racket-lang.org/reference/values.html#%28def._%28%28quote._~23~25kernel%29._values%29%29)
-      ([let](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29) loop ()
-        ([cond](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29)
-          [([zero?](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29) ([random](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._random%29%29) 10)) '()]
-          [[else](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29) ([cons](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29) 1 (loop))])))))
-#f
+[#lang](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/guide/Module_Syntax.html#%28part._hash-lang%29) [racket](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/index.html)
+([struct](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/define-struct.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._struct%29%29) fish (weight color) #:transparent)
+([define](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29) f (fish 7 'blue))
+([define](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29) b ([make-weak-box](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/weakbox.html#%28def._%28%28quote._~23~25kernel%29._make-weak-box%29%29) f))
+([printf](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._printf%29%29) "b has ~s\n" ([weak-box-value](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/weakbox.html#%28def._%28%28quote._~23~25kernel%29._weak-box-value%29%29) b))
+([set!](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29) f #f)
+([collect-garbage](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/garbagecollection.html#%28def._%28%28quote._~23~25kernel%29._collect-garbage%29%29))
+([printf](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._printf%29%29) "b has ~s\n" ([weak-box-value](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/weakbox.html#%28def._%28%28quote._~23~25kernel%29._weak-box-value%29%29) b))
