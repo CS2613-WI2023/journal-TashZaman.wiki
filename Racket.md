@@ -209,59 +209,69 @@ Here is a quick example of object-oriented programming:
     (grow (send other-fish get-size))))
 ```
 
-reference: [Object-oriented](https://www.geeksforgeeks.org/introduction-object-oriented-programming-javascript/)
+reference: [Object-oriented](https://docs.racket-lang.org/guide/classes.html)
 
 ### Functional
 
-JavaScript can also work as a functional language. In this paradigm, functions are considered 'pure' and are used for a desired outcome. Data should also not be changeable in this paradigm. Implementing straightforward functions allows for bugs to occur less frequently. This style also allows for more efficient refactoring since all of the functionality is broken up. JavaScript has the unique property to allow functions to behave similarly to objects which makes this paradigm feasible. Unfortunately, functional code is also much harder to read than other paradigms.
+Racket is mostly used for pure/impure functional programming. In this paradigm, functions are considered 'pure' and are used for a desired outcome. Data should also not be changeable in this paradigm. Implementing straightforward functions allows for bugs to occur less frequently. This style also allows for more efficient refactoring since all of the functionality is broken up. Racket often treats its functions and variables as mathematical equations which make this paradigm feasible. As Racket is mostly known as a functional language, there is not much difficulty in reading and interpreting. 
 
 Here is an example of functional programming:
 
 ```jsx
-const duplicate = (str, n) =>  n < 1 ? '' : str + duplicate(str, n-1);
-duplicate('hooray!', 3)  
-// hooray!hooray!hooray!
+> (define (translate s)
+    (cond
+      [(equal? s 'plus) +]
+      [(equal? s 'minus) -]))
+> ((translate 'plus) 3 4)
+7
+```
+
+We can also look at some more advanced examples of functional programming:
+
+```
+> (struct point (x y))
+(define (test2 v)
+  (match v
+    [(list a b) (point a b)]
+    [(cons f r) (list r f)]
+    [(point p q) (sqrt (+ (* p p) (* q q)))]))
+ 
+
+> (test2 '(4 5))
+(point  4 5)
+
+> (test2 '(1 2 3))
+'((2 3) 1)
+
+> (test2 (point 3 4))
+5
 ```
 
 ### Procedural
 
-JavaScript is most well-known for its procedural paradigm. The utility of any program in this paradigm is broken into multiple subroutines that operate in a sequential manner to complete a task. All of the data and functions are treated as two separate entities instead of being encapsulated in a class. The great thing about procedural programming is that it is easier to understand. It can also be easier to code in the procedural paradigm as many of the functions are designed in a methodical way. Unfortunately, procedural programming suffers the same security issues as the object-oriented paradigm and because each function is given a unique task, it can be difficult to make the code reusable.
+Racket can also handle the procedural paradigm well. The utility of any program in this paradigm is broken into multiple subroutines that operate in a sequential manner to complete a task. All of the data and functions are treated as two separate entities instead of being encapsulated in a class. The great thing about procedural programming is that it is easier to understand. It can also be easier to code in the procedural paradigm as many of the functions are designed in a methodical way. Unfortunately, procedural programming suffers the same security issues as the object-oriented paradigm and because each function is given a unique task, it can be difficult to make the code reusable.
 
 Here is an example of the procedural approach:
 
 ```jsx
-const h1 = document.getElementById("h1");
-const btn = document.getElementById("btn");
-const displayCount = document.getElementById("count");
-let counter = 0;
+> (procedure-result-arity car)
+1
 
-const colorArray = [
-  "#FF6633",
-  "#FFB399",
-  "#FF33FF",
-  "#FFFF99",
-  "#00B3E6",
-  "#E6B333",
-  "#3366E6",
-  "#999966",
-  "#99FF99",
-  "#B34D4D",
-  "#80B300",
-  "#809900",
-  "#E6B3B3",
-  "#6680B3",
-  "#66991A",
-];
+> (procedure-result-arity values)
+#f
 
-btn.onclick = function () {
-  const randomNumber = Math.ceil(Math.random() * colorArray.length);
-  h1.style.color = colorArray[randomNumber];
-  displayCount.innerHTML = `clicked ${counter} times`;
-  counter++;
-};
+> (procedure-result-arity
+   (λ (x)
+     (apply
+      values
+      (let loop ()
+        (cond
+          [(zero? (random 10)) '()]
+          [else (cons 1 (loop))])))))
+#f
 ```
 
-reference: [Procedural](https://hashnode.com/post/procedural-oop-and-functional-programming-ckzzxcttl05ixl0nvac9i4tyu)
+reference: [Procedural](https://docs.racket-lang.org/reference/procedures.html)
 
 ## Under-the-Hood
 
@@ -367,3 +377,38 @@ reference: [Queue](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+> ([procedure-result-arity](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-result-arity%29%29) [car](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29))
+1
+
+> ([procedure-result-arity](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-result-arity%29%29) [values](https://docs.racket-lang.org/reference/values.html#%28def._%28%28quote._~23~25kernel%29._values%29%29))
+#f
+
+> ([procedure-result-arity](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28quote._~23~25kernel%29._procedure-result-arity%29%29)
+   ([λ](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._~ce~bb%29%29) (x)
+     ([apply](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._apply%29%29)
+      [values](https://docs.racket-lang.org/reference/values.html#%28def._%28%28quote._~23~25kernel%29._values%29%29)
+      ([let](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29) loop ()
+        ([cond](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29)
+          [([zero?](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._zero~3f%29%29) ([random](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._random%29%29) 10)) '()]
+          [[else](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29) ([cons](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29) 1 (loop))])))))
+#f
