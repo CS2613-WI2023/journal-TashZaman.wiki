@@ -107,95 +107,106 @@ There are many data structures available for use in Racket. I will list just a c
 
 ### Arrays
 
-While Racket may explicitly not have any "arrays", lists can be used as a substitute and they function very similarly. We can declare a list like so: ```(list "red" "green" "blue")```. Lists can be used to implement other data structures such as Queues, Stacks, Trees, and Graphs. Unfortunately, unlike JavaScript, Racket cannot create lists with mixed data types which makes them more restrictive in operation. 
+While Racket may explicitly not have any "arrays", vectors can be used as a substitute and they function very similarly. We can declare a vector like so: ```(make-vector 3 2))``` where 3 is the size of the array and 2 is the value being inserted. Vectors can be used to implement other data structures such as Queues, Stacks, Trees, and Graphs. Unfortunately, unlike JavaScript, Racket cannot create vectors with mixed data types which makes them more restrictive in operation. 
 
 Here is an example of values being appended to a list like an array:
 
 ```
+> (make-vector 3 2)
+'#(2 2 2)
 
-> (append (list 1 2) (list 3 4))
---
-'(1 2 3 4)
-> (append (list 1 2) (list 3 4) (list 5 6) (list 7 8))
-'(1 2 3 4 5 6 7 8)
+> (define v (make-vector 5 (box 3)))
+> v
+'#(#&3 #&3 #&3 #&3 #&3)
 
+> (set-box! (vector-ref v 0) 7)
+> v
+'#(#&7 #&7 #&7 #&7 #&7)
 ```
 
 reference: 
 <br>
-[Lists](https://docs.racket-lang.org/reference/pairs.html)
+[Vectors](https://docs.racket-lang.org/reference/vectors.html)
 
 ### Objects
 
-Something that surprised me was that JavaScript is capable of implementing objects. My initial thoughts were that JavaScript was mainly used for functional purposes but working on the assignment changed this notion. In JavaScript, objects are mutable which allows them to be very flexible. Unfortunately, JavaScript objects may not be the most secure due to the non-existance of the 'private' declaration.
+Surprisingly enough, Racket is actually capable of implementing objects. While we may not have done this in the assignment as most of that code was all functional, it does not omit the fact that objects can be created albeit inefficiently. Typed Racket does not use the "is-a?" predicate to refine object types because the target object may have been created in untyped code and "is-a?" does not check the types of fields and methods. This can lead to many issues when it comes to polymorphism and inheritance.
+
 
 Here is an example of an object:
 
 ```
-const person = {
-  firstName: "John",
-  lastName: "Doe",
-  age: 50,
-  eyeColor: "blue"
-};
+(define (describe obj)
+  (printf "Hello ~a\n" obj))
+(define table%
+  (class object%
+    (define/public (describe-self)
+      (describe this))
+    (super-new)))
+ 
+
+> (send (new table%) describe-self)
+Hello #(struct:object:table% ...)
+
 ```
 
-### HashTables
+### Stencil Vectors
 
-HashTables are an interesting data structure in JavaScript. Like arrays, HashTables are able to store information in a list yet they also come with the benefit of introducing a key system. Keys allow for quicker searching and more security when handling information. Unfortunately due to the nature of JavaScript, HashTables are mutable so they can be easily compromised due to a lack of integrity.
+One of the more unique data structures in Racket is the stencil vector. These are vectors that have an associated 2's compliment bit mask applied. This is very helpful when working with bitwise operations and it's the first time that I have come across such a data structure so I wanted to make a note of it. 
 
-Here is a table illustrating the efficiency of HashTables:
-
-| Algorithm      | Average | Worst Case      |
-| -------------- | ------- | --------------- |
-| Space          | O(n)    | O(n)            |
-| Search         | O(1)    | O(n)            |
-| insert         | O(1)    | O(n)            |
-| delete         | O(1)    | O(n)            |
-
-Here is an example of a HashTable:
+Here is a table illustrating the Stencil Vector in action:
 
 ```jsx
-const collection = new Map();
+> (define st-vec (stencil-vector #b101 'a 'b))
+> (stencil-vector-update st-vec #b0 #b10 'c)
+#<stencil 7: a c b>
 
-collection.set("Nathan", "555-0182");
-collection.set("Jane", "555-0182");
+> (stencil-vector-update st-vec #b0 #b1000 'c)
+#<stencil 13: a b c>
 
-console.log(collection.get("Nathan")); // 555-0182
-console.log(collection.size); // 2
+> st-vec ; unchanged by updates
+#<stencil 5: a b>
+
+> (stencil-vector-update st-vec #b1 #b1 'c)
+#<stencil 5: c b>
+
+> (stencil-vector-update st-vec #b100 #b100 'c)
+#<stencil 5: a c>
+
+> (stencil-vector-update st-vec #b100 #b0)
+#<stencil 1: a>
 ```
 
-reference: [HashTable](https://www.freecodecamp.org/news/javascript-hash-table-associative-array-hashing-in-js/)
+reference: 
+<br>
+[Stencil Vectors](https://docs.racket-lang.org/reference/stencil_vectors.html)
 
 ## Supported Paradigms 
 
 ### Object-Oriented
 
-As discussed previously, JavaScript has the ability to create objects. As with all object-oriented languages, it is capable of inheritance and polymorphism. Object-oriented programming allows for less redundancy and more reusability. It is also easier to understand object-oriented code. However, object-oriented code is not the most secure due to its lack of privacy. 
+
+
+As discussed previously, Python has the ability to create objects. As with all object-oriented languages, it is capable of inheritance and polymorphism. Object-oriented programming allows for less redundancy and more reusability. It is also easier to understand object-oriented code. However, Racket has many fringe cases where object-oriented programming cannot be used so it is more often used as a functional language.
 
 Here is a quick example of object-oriented programming:
 
 ```jsx
-// Object.create() example a
-    // simple object with some properties
-    const coder = {
-        isStudying : false,
-        printIntroduction : function(){
-            console.log(`My name is ${this.name}. Am I 
-              studying?: ${this.isStudying}.`)
-        }
-    }
-    // Object.create() method
-    const me = Object.create(coder);
-      
-    // "name" is a property set on "me", but not on "coder"
-    me.name = 'Mukul'; 
-      
-    // Inherited properties can be overwritten
-    me.isStudying = true; 
-      
-    me.printIntroduction(); 
-
+(class object%
+  (init size)                ; initialization argument
+ 
+  (define current-size size) ; field
+ 
+  (super-new)                ; superclass initialization
+ 
+  (define/public (get-size)
+    current-size)
+ 
+  (define/public (grow amt)
+    (set! current-size (+ amt current-size)))
+ 
+  (define/public (eat other-fish)
+    (grow (send other-fish get-size))))
 ```
 
 reference: [Object-oriented](https://www.geeksforgeeks.org/introduction-object-oriented-programming-javascript/)
@@ -334,3 +345,25 @@ reference: [Queue](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event
 
 > ([append](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 1 2) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 3 4) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 5 6) ([list](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29) 7 8))
 '(1 2 3 4 5 6 7 8)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
