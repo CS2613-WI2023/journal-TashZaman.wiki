@@ -330,18 +330,5 @@ Here is an example of these keywords being used to determine reachability:
 
 This will print: "b has #f" because no reference to the fish exists (other than the one in the box). 
 
+reference: [Garbage Collection](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/guide/performance.html#%28part._.Reachability._and._.Garbage._.Collection%29)
 
-
-JavaScript can also operate asynchronously using promises and await statements. Whenever an asynchronous call is made, it is temporarily pushed out of the stack. When the task is completed by the asynchronous call, the call is then pushed back onto the stack. This behavior is very much like a queue.
-
-reference: [Queue](https://developer.mozilla.org/en-US/docs/Web/JavaScript/EventLoop)
-
-
-[#lang](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/guide/Module_Syntax.html#%28part._hash-lang%29) [racket](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/index.html)
-([struct](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/define-struct.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._struct%29%29) fish (weight color) #:transparent)
-([define](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29) f (fish 7 'blue))
-([define](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29) b ([make-weak-box](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/weakbox.html#%28def._%28%28quote._~23~25kernel%29._make-weak-box%29%29) f))
-([printf](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._printf%29%29) "b has ~s\n" ([weak-box-value](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/weakbox.html#%28def._%28%28quote._~23~25kernel%29._weak-box-value%29%29) b))
-([set!](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29) f #f)
-([collect-garbage](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/garbagecollection.html#%28def._%28%28quote._~23~25kernel%29._collect-garbage%29%29))
-([printf](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._printf%29%29) "b has ~s\n" ([weak-box-value](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/reference/weakbox.html#%28def._%28%28quote._~23~25kernel%29._weak-box-value%29%29) b))
