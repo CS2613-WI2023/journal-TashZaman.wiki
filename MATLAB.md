@@ -1,4 +1,4 @@
-# Racket Journal
+# MATLAB Journal
 
 
 ## **Syntax & Semantics**
