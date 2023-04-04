@@ -34,23 +34,21 @@ greater/less than or equal to: ```x = 0; y = 0; if(x >= y) disp("true"); end```
 
 **Here are some examples of bitwise operators:**
 
-AND: ```(define x 5) (define y 5) (bitwise-and x y)```
+AND: ```x = 5; y = 5; z = x bitand y;```
 
-OR: ```(define x 5) (define y 0) (bitwise-ior x y)``` 
+OR: ```x = 5; y = 0; z = x bitor y;``` 
 
-Shift: ```(define x 0) (define y 1) (arithmetic-shift x y)```
+Shift: ```x = 0; y = 1; z = x bitshift y;```
 
-XOR: ```(define x 5) (define y 5) (bitwise-ior x y)```
+XOR: ```x = 5; y = 5; z = x bitxor y;```
 
 reference: 
 <br>
-[Bitwise-Operators](https://docs.racket-lang.org/reference/generic-numbers.html#%28part._.Bitwise_.Operations%29)
+[Bitwise-Operators](https://www.mathworks.com/help/matlab/bit-wise-operations.html)
 
-[Arithmetic-Operators](https://docs.racket-lang.org/reference/generic-numbers.html#%28part._.Arithmetic%29)
+[Arithmetic-Operators](https://www.mathworks.com/help/matlab/arithmetic-operators.html?s_tid=CRUX_lftnav)
 
-[Assignment-Operators](https://docs.racket-lang.org/guide/set_.html)
-
-[Conditionals](https://docs.racket-lang.org/guide/conditionals.html)
+[Conditionals](https://www.mathworks.com/help/matlab/relational-operators.html?s_tid=CRUX_lftnav)
 
 
 ### Code Execution
