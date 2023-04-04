@@ -8,19 +8,17 @@ Basic operations can be broken down into a few sub-components: Arithmetic, Compa
 
 **Here are some examples of assignment operators:**
 
-Assign: ```(define x 5)```
+Assign: ```x = 5;```
 
-Once a variable is defined, we can set it to something else: ```(set! x 7)``` 
-
-We can also assign variables using let: ```(let x [5 7])```
+Once a variable is defined, we can set it to something else: ```x = 7;``` 
 
 **Here are some examples of arithmetic operators:**
 
-addition: ```(define x 2) (define y 5) (define z (+ x y))```
+addition: ```x = 7; y = 5; z = x + y;```
 
-multiplication: ```(define x 2) (define y 5) (define z (* x y))``` 
+multiplication: ```x = 7; y = 5; z = x * y;``` 
 
-division: ```(define x 2) (define y 5) (define z (/ x y))```
+division: ```x = 10; y = 5; z = x / y;```
 
 subtraction: ```(define x 2) (define y 5) (define z (- x y))```
  
