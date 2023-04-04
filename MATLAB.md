@@ -20,9 +20,9 @@ multiplication: ```x = 7; y = 5; z = x * y;```
 
 division: ```x = 10; y = 5; z = x / y;```
 
-subtraction: ```(define x 2) (define y 5) (define z (- x y))```
+subtraction: ```x = 7; y = 5; z = x - y;```
  
-and modulus: ```(define x 2) (define y 5) (define z (modulo x y))```
+and modulus: ```x = 7; y = 5; z = mod(x, y);```
 
 **Here are some examples of comparative operators:**
 
