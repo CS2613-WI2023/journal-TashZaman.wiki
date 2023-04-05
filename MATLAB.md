@@ -209,43 +209,25 @@ Here is a quick example of object-oriented programming:
 
 ![](https://www.mathworks.com/content/mathworks/www/en/products/matlab/object-oriented-programming/_jcr_content/mainParsys/band_1981140664_copy_1348844862/mainParsys/columns/2/image_1551718569_cop.adapt.full.medium.gif/1643890200239.gif)
 
-reference: [Object-oriented](https://docs.racket-lang.org/guide/classes.html)
+reference: [Object-oriented](https://www.mathworks.com/products/matlab/object-oriented-programming.html)
 
 ### Functional
 
-Racket is mostly used for pure/impure functional programming. In this paradigm, functions are considered 'pure' and are used for a desired outcome. Data should also not be changeable in this paradigm. Implementing straightforward functions allows for bugs to occur less frequently. This style also allows for more efficient refactoring since all of the functionality is broken up. Racket often treats its functions and variables as mathematical equations which make this paradigm feasible. As Racket is mostly known as a functional language, there is not much difficulty in reading and interpreting. 
+MATLAB can also work well in the functional paradigm. In this paradigm, functions are considered 'pure' and are used for a desired outcome. Data should also not be changeable in this paradigm. Implementing straightforward functions allows for bugs to occur less frequently. This style also allows for more efficient refactoring since all of the functionality is broken up. Because of MATLAB's strong capability in executing mathematical equations, it is very capable of implementing this paradigm with little to no issue.
+
 
 Here is an example of functional programming:
 
 ```jsx
-> (define (translate s)
-    (cond
-      [(equal? s 'plus) +]
-      [(equal? s 'minus) -]))
-> ((translate 'plus) 3 4)
-7
+%This is a function that calculates the Fibonacci sequence of a number
+fib = @(n) iif(n <= 2, 1, ...                    % First two numbers
+                  true,   @() fib(n-1) + fib(n-2)); % All later numbers
+
+%This function allows us to write x(3, 4) as parent(x, 3, 4). This essentially makes "()" brackets their own function.
+paren = @(x, varargin) x(varargin{:});
 ```
 
-We can also look at some more advanced examples of functional programming:
-
-```
-> (struct point (x y))
-(define (test2 v)
-  (match v
-    [(list a b) (point a b)]
-    [(cons f r) (list r f)]
-    [(point p q) (sqrt (+ (* p p) (* q q)))]))
- 
-
-> (test2 '(4 5))
-(point  4 5)
-
-> (test2 '(1 2 3))
-'((2 3) 1)
-
-> (test2 (point 3 4))
-5
-```
+reference: [Functional Programming](https://blogs.mathworks.com/loren/2013/01/24/introduction-to-functional-programming-with-anonymous-functions-part-2/)
 
 ### Procedural
 
