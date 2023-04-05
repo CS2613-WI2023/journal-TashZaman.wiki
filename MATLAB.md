@@ -59,7 +59,7 @@ Programs should always be named as a .m file so that they can be compiled and ru
 
 ### Variable Declaration
 
-In Racket, there are only two ways to declare a variable. The first can be done by using the ```(define)``` syntax and the other can be done by using the ```(let)``` syntax. In Racket, variables are mutable and can be re-declared after initialisation. Re-declaring a variable can be done with the ```(set!)``` syntax. It is important to note however that variables from imported modules cannot be redefined using ```(set!)```.
+In MATLAB, variables do not have to be defined with a specific type. The MATLAB compiler will interpret the variable based on what it is being set to. Semi-colons are not required for compilation in MATLAB; in fact, not including a semi-colon will output the result of a statement to the Command Window. To avoid accidentally outputting to the Command Window, it is best practice in MATLAB to put a semi-colon at the end of a statement. Other than that, variables can be easily declared by using the '=' operation.
 
 Here is a practical example of using a variable type:
 
