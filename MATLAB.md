@@ -125,60 +125,79 @@ z = zeros(1, 5)
 
 reference: 
 <br>
-[Vectors](https://docs.racket-lang.org/reference/vectors.html)
+[Arrays](https://www.mathworks.com/help/matlabmobile/ug/creating-matrices-and-arrays.html)
 
-### Objects
+### Cell Arrays
 
-Surprisingly enough, Racket is actually capable of implementing objects. While we may not have done this in the assignment as most of that code was all functional, it does not omit the fact that objects can be created albeit inefficiently. Typed Racket does not use the "is-a?" predicate to refine object types because the target object may have been created in untyped code and "is-a?" does not check the types of fields and methods. This can lead to many issues when it comes to polymorphism and inheritance.
+Another type of array available in MATLAB is called a cell array. These are declared exactly like regular arrays except that they are denoted with "{}" brackets instead of "[]" brackets. The interesting thing about cell arrays is that their elements are explicitly of type String. Cell arrays are usually encountered when parsing through text-based or alphanumeric datasets.
 
 
-Here is an example of an object:
+Here is an example of cell array:
 
 ```
-(define (describe obj)
-  (printf "Hello ~a\n" obj))
-(define table%
-  (class object%
-    (define/public (describe-self)
-      (describe this))
-    (super-new)))
- 
-
-> (send (new table%) describe-self)
-Hello #(struct:object:table% ...)
+c = {42, rand(5), "abcd"}
 
 ```
 
-### Stencil Vectors
+Even though some elements are not of type String in the cell array, they will automatically be converted to Strings.
 
-One of the more unique data structures in Racket is the stencil vector. These are vectors that have an associated 2's compliment bit mask applied. This is very helpful when working with bitwise operations and it's the first time that I have come across such a data structure so I wanted to make a note of it. 
+### Type Conversions
 
-Here is a table illustrating the Stencil Vector in action:
+MATLAB is interesting because variables cannot be cast or modified as traditionally as some other programming languages encountered. When we want to convert a variable to another type, we have to make modifications to the struct of the typing. This typically done through some built in functions which can be seen below:
 
 ```jsx
-> (define st-vec (stencil-vector #b101 'a 'b))
-> (stencil-vector-update st-vec #b0 #b10 'c)
-#<stencil 7: a c b>
 
-> (stencil-vector-update st-vec #b0 #b1000 'c)
-#<stencil 13: a b c>
+x = "Hello World";
+T = table;
 
-> st-vec ; unchanged by updates
-#<stencil 5: a b>
+y = str2double(x); %This function converts a String to a double
+z = str2int(x); %This function converts a String to an int
 
-> (stencil-vector-update st-vec #b1 #b1 'c)
-#<stencil 5: c b>
+r = table2cell(T); %This function converts a Table to a Cell
+e = cell2mat(r); %This function converts a cell to a matrix 
 
-> (stencil-vector-update st-vec #b100 #b100 'c)
-#<stencil 5: a c>
-
-> (stencil-vector-update st-vec #b100 #b0)
-#<stencil 1: a>
 ```
 
 reference: 
 <br>
-[Stencil Vectors](https://docs.racket-lang.org/reference/stencil_vectors.html)
+[Type Conversions](https://www.mathworks.com/help/matlab/examples.html?category=data-type-conversion&s_tid=CRUX_topnav)
+
+### Libraries
+
+Like many other high-level programming languages, MATLAB as a wide variety of libraries that can be imported. One of the main ones that was utilized during our MATLAB assignment was the Curve Fitting Toolbox which takes in an x and y set of values and plots a line of best fit.
+
+Here is an example of the Curve Fitting Library in action:
+
+```jsx
+Data = readmatrix('CurveData1.csv');
+allX = Data(:, 1);
+allY = Data(:, 2);
+[numRows,numCols] = size(Data);
+
+hold on
+scatter((Data(:, 1)),(Data(:, 2)))
+hold off
+
+x1 = (Data((6 : 25), 1));
+y1 = (Data((6 : 25), 2));
+fit1 = fit(x1, y1, 'poly2');
+
+hold on
+p1 = plot(fit1,'--red'); 
+L1 = "6-25";
+hold off
+
+legend(p1, L1);
+title('Line of Best Fit');
+xlabel('x-axis');
+ylabel('y-axis');
+
+
+```
+
+reference: 
+<br>
+[Curve Fitting](https://www.mathworks.com/help/curvefit/polynomial-curve-fitting.html)
 
 ## Supported Paradigms 
 
