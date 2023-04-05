@@ -65,19 +65,13 @@ Here is a practical example of using a variable type:
 
 ```jsx
 
-> (def fn foo args* args*)
-> (foo)
-'()
-> (foo 3 4 5)
-'(3 4 5)
-> (def fn bar (x y . rest) (join (+ x y) rest))
-> (bar 3 4)
-'(7)
-> (bar 3 4 5 6 7 8)
-'(7 5 6 7 8)
+x = 5.71;
+A = [1 2 3; 4 5 6; 7 8 9];
+I = besseli(x,A);
+C = {A A A};
 ```
 
-reference: [Declarations](https://docs.racket-lang.org/heresy/declarations.html)
+reference: [Declarations](https://www.mathworks.com/help/matlab/matlab_env/create-and-edit-variables.html)
 ### Miscellaneous
 
 Single lines of code can be commented on using ";":
