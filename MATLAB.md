@@ -219,6 +219,9 @@ MATLAB can also work well in the functional paradigm. In this paradigm, function
 Here is an example of functional programming:
 
 ```jsx
+%An "inline if", to allow the use of conditional statements inside of anonymous functions
+iif = @(varargin) varargin{2*find([varargin{1:2:end}], 1, 'first')}();
+
 %This is a function that calculates the Fibonacci sequence of a number
 fib = @(n) iif(n <= 2, 1, ...                    % First two numbers
                   true,   @() fib(n-1) + fib(n-2)); % All later numbers
@@ -231,29 +234,41 @@ reference: [Functional Programming](https://blogs.mathworks.com/loren/2013/01/24
 
 ### Procedural
 
-Racket can also handle the procedural paradigm well. The utility of any program in this paradigm is broken into multiple subroutines that operate in a sequential manner to complete a task. All of the data and functions are treated as two separate entities instead of being encapsulated in a class. The great thing about procedural programming is that it is easier to understand. It can also be easier to code in the procedural paradigm as many of the functions are designed in a methodical way. Unfortunately, procedural programming suffers the same security issues as the object-oriented paradigm and because each function is given a unique task, it can be difficult to make the code reusable.
+Lastly, MATLAB is exceptionally good at the procedural paradigm. The utility of any program in this paradigm is broken into multiple subroutines that operate in a sequential manner to complete a task. All of the data and functions are treated as two separate entities instead of being encapsulated in a class. The great thing about procedural programming is that it is easier to understand. It can also be easier to code in the procedural paradigm as many of the functions are designed in a methodical way.
 
 Here is an example of the procedural approach:
 
 ```jsx
-> (procedure-result-arity car)
-1
+for loop = 1 : numRows
 
-> (procedure-result-arity values)
-#f
+    
 
-> (procedure-result-arity
-   (λ (x)
-     (apply
-      values
-      (let loop ()
-        (cond
-          [(zero? (random 10)) '()]
-          [else (cons 1 (loop))])))))
-#f
+    Column1 = [Column1, [sqrt((testTable1(1) - tempTrain1(loop)).^2 + (testTable2(1) - tempTrain2(loop)).^2 + (testTable3(1) - tempTrain3(loop)).^2 + (testTable4(1) - tempTrain4(loop)).^2), labelArray(loop)]];
+    Column2 = [Column2, [sqrt((testTable1(2) - tempTrain1(loop)).^2 + (testTable2(2) - tempTrain2(loop)).^2 + (testTable3(2) - tempTrain3(loop)).^2 + (testTable4(2) - tempTrain4(loop)).^2), labelArray(loop)]];
+    
+    Column3 = [Column3, [sqrt((testTable1(3) - tempTrain1(loop)).^2 + (testTable2(3) - tempTrain2(loop)).^2 + (testTable3(3) - tempTrain3(loop)).^2 + (testTable4(3) - tempTrain4(loop)).^2), labelArray(loop)]];
+    Column4 = [Column4, [sqrt((testTable1(4) - tempTrain1(loop)).^2 + (testTable2(4) - tempTrain2(loop)).^2 + (testTable3(4) - tempTrain3(loop)).^2 + (testTable4(4) - tempTrain4(loop)).^2), labelArray(loop)]];
+
+    Column5 = [Column5, [sqrt((testTable1(5) - tempTrain1(loop)).^2 + (testTable2(5) - tempTrain2(loop)).^2 + (testTable3(5) - tempTrain3(loop)).^2 + (testTable4(5) - tempTrain4(loop)).^2), labelArray(loop)]];
+
+
+end
+
+for loop = 1 : numRows
+
+    tempArray1 = [tempArray1, strcat(Column1(loop), " ", Column1(loop + 1))];
+    tempArray2 = [tempArray2, strcat(Column2(loop), " ", Column2(loop + 1))];
+    tempArray3 = [tempArray3, strcat(Column3(loop), " ", Column3(loop + 1))];
+    tempArray4 = [tempArray4, strcat(Column4(loop), " ", Column4(loop + 1))];
+    tempArray5 = [tempArray5, strcat(Column5(loop), " ", Column5(loop + 1))];
+
+
+end
 ```
 
-reference: [Procedural](https://docs.racket-lang.org/reference/procedures.html)
+In this example, computations are done in sequential order.
+
+reference: [Procedural](https://www.mathworks.com/help/matlab/matlab_oop/why-use-object-oriented-design.html)
 
 ## Under-the-Hood
 
