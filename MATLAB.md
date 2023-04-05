@@ -203,29 +203,11 @@ reference:
 
 ### Object-Oriented
 
-
-
-As discussed previously, Python has the ability to create objects. As with all object-oriented languages, it is capable of inheritance and polymorphism. Object-oriented programming allows for less redundancy and more reusability. It is also easier to understand object-oriented code. However, Racket has many fringe cases where object-oriented programming cannot be used so it is more often used as a functional language.
+MATLAB actually does support object-oriented programming. As with all object-oriented languages, it is capable of inheritance and polymorphism. Object-oriented programming allows for less redundancy and more reusability. It is also easier to understand object-oriented code. MATLAB is not typically used for object-oriented programming because it is way more efficient in other paradigms.
 
 Here is a quick example of object-oriented programming:
 
-```jsx
-(class object%
-  (init size)                ; initialization argument
- 
-  (define current-size size) ; field
- 
-  (super-new)                ; superclass initialization
- 
-  (define/public (get-size)
-    current-size)
- 
-  (define/public (grow amt)
-    (set! current-size (+ amt current-size)))
- 
-  (define/public (eat other-fish)
-    (grow (send other-fish get-size))))
-```
+![](https://www.mathworks.com/content/mathworks/www/en/products/matlab/object-oriented-programming/_jcr_content/mainParsys/band_1981140664_copy_1348844862/mainParsys/columns/2/image_1551718569_cop.adapt.full.medium.gif/1643890200239.gif)
 
 reference: [Object-oriented](https://docs.racket-lang.org/guide/classes.html)
 
