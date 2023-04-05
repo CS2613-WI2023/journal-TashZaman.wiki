@@ -292,7 +292,7 @@ A = magic(5),  B = ones(5) * 4.7;  C = A./B
 %     10    12    19    21     3
 %     11    18    25     2     9
 %
-% A =
+% C =
 %     3.6170    5.1064    0.2128    1.7021    3.1915
 %     4.8936    1.0638    1.4894    2.9787    3.4043
 %     0.8511    1.2766    2.7660    4.2553    4.6809
@@ -302,33 +302,13 @@ A = magic(5),  B = ones(5) * 4.7;  C = A./B
 
 reference: [Command Window](https://www.mathworks.com/help/matlab/ref/commandwindow.html#mw_16eef207-fa2d-4ffc-b631-09b50f92103f)
 
-### Lisp Association
+### MATLAB & Fortran
 
-Racket is actually a compiled language, in fact, it is actually a part of the lisp family of languages. All compiled languages are converted into lower-level binary code which is readable by computers. It also has built-in functionality just like any other language even though it is a derivative of the lisp schema.
+MATLAB actually started off as a wrapper on Fortran libraries for linear algebra. As it grew in popularity, the language developed its own characteristics. The interesting thing is that even now, MATLAB code can be imported into Fortran and run as usual. I thought that this was pretty neat to see especially considering MATLAB's origins.
 
-reference: [Lisp & Racket](https://beautifulracket.com/appendix/why-racket-why-lisp.html#:~:text=Racket%20is%20a%20descendant%20of,is%20a%20descendant%20of%20Lisp.&text=So%20while%20Racket%20is%20not,Racket%20means%20talking%20about%20Lisp.)
+reference: [MATLAB & Fortran](https://www.mathworks.com/help/matlab/fortran-language.html)
 
+### Concluding Thoughts
 
-### Garbage Collection
-
-In general, Racket re-uses the storage for a value when the garbage collector can prove that the object is unreachable from any other (reachable) value. Reachability is a low-level, abstraction-breaking concept but generally speaking, one value is reachable from a second one when there is some operation to recover the original value from the second one. We can determine if an object is reachable by using this syntax: ```make-weak-box``` and ```weak-box-value```.
-
-Here is an example of these keywords being used to determine reachability:
-
-```
-
-#lang racket
-(struct fish (weight color) #:transparent)
-(define f (fish 7 'blue))
-(define b (make-weak-box f))
-(printf "b has ~s\n" (weak-box-value b))
-(set! f #f)
-(collect-garbage)
-(printf "b has ~s\n" (weak-box-value b))
-
-```
-
-This will print: "b has #f" because no reference to the fish exists (other than the one in the box). 
-
-reference: [Garbage Collection](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/guide/performance.html#%28part._.Reachability._and._.Garbage._.Collection%29)
+Because of MATLAB's similarity to other high-level programming languages like Python and JavaScript, it's actually not too difficult to pick up! Its exceptional mathematical capabilities make it very powerful in specific circumstances such as: working with large datasets or complex matrices. As the language is mainly used for computational purposes, it provides a variety of functions that support this idea. In terms of cons, I think that the documentation for MATLAB is severely lacking. There are not many beginner-friendly tutorials and the tutorials that do exist are used in niche scenarios. This made it quite difficult for me to get invested in the language even though it is quite powerful. Overall, MATLAB seems like a decent programming language but I just do not think that I am the target audience for it.
 
