@@ -53,13 +53,13 @@ reference:
 
 ### Code Execution
 
-Programs should always be named as a .m file so that they can be compiled and run via the MATLAB Command Window. MATLAB files are compiled and run via the MATLAB GUI by pressing the Run button at the top of the GUI.
+Programs should always be named as a .m file so that they can be interpreted and run via the MATLAB Command Window. MATLAB files are interpreted and run via the MATLAB GUI by pressing the Run button at the top of the GUI.
 
 ![MATLAB GUI](https://lh6.googleusercontent.com/-sF4xG3kN_y8/UiRpLZ9gLYI/AAAAAAAAA8Y/gun-0mzcFac/s400/runMATLAB2.png)
 
 ### Variable Declaration
 
-In MATLAB, variables do not have to be defined with a specific type. The MATLAB compiler will interpret the variable based on what it is being set to. Semi-colons are not required for compilation in MATLAB; in fact, not including a semi-colon will output the result of a statement to the Command Window. To avoid accidentally outputting to the Command Window, it is best practice in MATLAB to put a semi-colon at the end of a statement. Other than that, variables can be easily declared by using the '=' operation.
+In MATLAB, variables do not have to be defined with a specific type. The MATLAB interpreter will interpret the variable based on what it is being set to. Semi-colons are not required for compilation in MATLAB; in fact, not including a semi-colon will output the result of a statement to the Command Window. To avoid accidentally outputting to the Command Window, it is best practice in MATLAB to put a semi-colon at the end of a statement. Other than that, variables can be easily declared by using the '=' operation.
 
 Here is a practical example of using a variable type:
 
@@ -272,32 +272,35 @@ reference: [Procedural](https://www.mathworks.com/help/matlab/matlab_oop/why-use
 
 ## Under-the-Hood
 
-### Call Optimization
+### Command Window
 
-When the compiler detects a function call to an immediately visible function, it generates more efficient code than for a generic call. Within a module form, defined variables are lexically scoped like left-to-right bindings, and definitions within a module, therefore, permit call optimizations.
+Like the Racket console, the MATLAB Command Window enables you to enter individual statements at the command line, indicated by the prompt (>>). As you in enter statements, they get interpreted and the Command Window displays the results.
 
-Here is an example of Call Optimization from:
+
+Here is an example of single-line statements being executed from the Command Window:
 
 ```jsx
-(letrec ([odd (lambda (x)
-                (if (zero? x)
-                    #f
-                    (even (sub1 x))))]
-         [even (lambda (x)
-                 (if (zero? x)
-                     #t
-                     (odd (sub1 x))))])
-  (odd 40000000))
+
+%Enter multiple statements in a single line:
+A = magic(5),  B = ones(5) * 4.7;  C = A./B
+
+%Result:
+% A =
+%     17    24     1     8    15
+%     23     5     7    14    16
+%      4     6    13    20    22
+%     10    12    19    21     3
+%     11    18    25     2     9
+%
+% A =
+%     3.6170    5.1064    0.2128    1.7021    3.1915
+%     4.8936    1.0638    1.4894    2.9787    3.4043
+%     0.8511    1.2766    2.7660    4.2553    4.6809
+%     2.1277    2.5532    4.0426    4.4681    0.6383
+%     2.3404    3.8298    5.3191    0.4255    1.9149
 ```
 
-To this:
-
-```
-(define (odd x) ....)
-(define (even x) ....)
-
-```
-reference: [Call Optimization](http://web.mit.edu/racket_v612/amd64_ubuntu1404/racket/doc/guide/performance.html#%28part._.J.I.T%29)
+reference: [Command Window](https://www.mathworks.com/help/matlab/ref/commandwindow.html#mw_16eef207-fa2d-4ffc-b631-09b50f92103f)
 
 ### Lisp Association
 
