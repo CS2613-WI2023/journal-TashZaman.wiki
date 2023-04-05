@@ -53,9 +53,9 @@ reference:
 
 ### Code Execution
 
-Programs should always be named as a .rkt file so that they can be compiled and run via the Dr Racket command line. Racket files are compiled and run via the Dr Racket GUI by pressing the Run button at the top right of the GUI.
+Programs should always be named as a .m file so that they can be compiled and run via the MATLAB Command Window. MATLAB files are compiled and run via the MATLAB GUI by pressing the Run button at the top of the GUI.
 
-[Dr Racket GUI](https://docs.racket-lang.org/drracket/example.png)
+![MATLAB GUI](https://lh6.googleusercontent.com/-sF4xG3kN_y8/UiRpLZ9gLYI/AAAAAAAAA8Y/gun-0mzcFac/s400/runMATLAB2.png)
 
 ### Variable Declaration
 
