@@ -93,25 +93,34 @@ references:
 
 ## Data Structures and Libraries
 
-There are many data structures available for use in Racket. I will list just a couple of important ones.
+There are many data structures and libraries available for use in MATLAB. I will list just a couple of important ones.
 
 ### Arrays
 
-While Racket may explicitly not have any "arrays", vectors can be used as a substitute and they function very similarly. We can declare a vector like so: ```(make-vector 3 2))``` where 3 is the size of the array and 2 is the value being inserted. Vectors can be used to implement other data structures such as Queues, Stacks, Trees, and Graphs. Unfortunately, unlike JavaScript, Racket cannot create vectors with mixed data types which makes them more restrictive in operation. 
+In MATLAB, arrays are indexed a bit differently as they start at 1 instead of 0. We can define an empty array like so: ```array = [];```. Once an array has been declared, we can perform different operations on it. When performing an operation on an array, we use round brackets which can be seen in this demonstration: ```array = [array, [1, 2, 3, 4]]; array = array(:, 2);```. In this example, the already declared array has "1, 2, 3, 4" appended to it and then the array variable gets set to the second element in the array which is 2. 
 
-Here is an example of values being appended to a list like an array:
+Here is an example of different arrays that can be created:
 
 ```
-> (make-vector 3 2)
-'#(2 2 2)
+disp('Create an array with four elements in a single row:')
+disp('>> a = [1 2 3 4]')
+a = [1 2 3 4]
 
-> (define v (make-vector 5 (box 3)))
-> v
-'#(#&3 #&3 #&3 #&3 #&3)
+disp('Create an array with four elements in a single column:')
+disp('>> a = [1; 2; 3; 4]')
+a = [1; 2; 3; 4]
 
-> (set-box! (vector-ref v 0) 7)
-> v
-'#(#&7 #&7 #&7 #&7 #&7)
+disp('Create a matrix with three rows and three columns:')
+disp('>> a = [1 2 3; 4 5 6; 7 8 9]')
+a = [1 2 3; 4 5 6; 7 8 9]
+
+disp('Create an array that starts at 1, ends at 9, with each element separated by 2:')
+disp('>> x = 1:2:9')
+x = 1:2:9
+
+disp('Create a 1-by-5 matrix of 0''s:')
+disp('>> z = zeros(1, 5)')
+z = zeros(1, 5)
 ```
 
 reference: 
