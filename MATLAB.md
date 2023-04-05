@@ -74,22 +74,22 @@ C = {A A A};
 reference: [Declarations](https://www.mathworks.com/help/matlab/matlab_env/create-and-edit-variables.html)
 ### Miscellaneous
 
-Single lines of code can be commented on using ";":
-```; Hello I am Tash```
+Single lines of code can be commented on using "%":
+```% Hello I am Tash```
 
 Multi-line comments can be done like this:
 ```jsx
-#| My name is Tash
-This is my Racket journal |#
+%{ My name is Tash
+This is my Racket journal %}
 ```
 
-Racket does not require semi-colons to function. During compilation, only the inner and outer brackets ```()``` will be taken into consideration. 
+Racket does not require semi-colons to function.
 
-Unlike the Python programming language, Racket does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
+Like Racket and JavaScript, MATLAB does not require indentation. All whitespace will be ignored during compilation but proper indentation does make the code more legible.
 
 references: 
 <br>
-[Comments](https://cs.uwaterloo.ca/~plragde/flaneries/TYR/Basics.html)
+[Comments](https://www.mathworks.com/help/matlab/matlab_prog/comments.html)
 
 ## Data Structures and Libraries
 
